@@ -1,0 +1,8 @@
+---
+// Adapted from Ryan Fitzgerald's DevPortfolio (MIT); see LICENSE.md.
+import { siteConfig } from '../config';
+---
+<section id="experience" class="section experience-section" aria-labelledby="experience-title">
+  <div class="section-heading reveal"><span class="eyebrow">THE WORK BEHIND THE WORK</span><h2 id="experience-title">Experience, <em>in practice.</em></h2></div>
+  {siteConfig.experience.map((exp) => <article class="experience-row reveal"><div class="experience-meta"><h3>{exp.company}</h3><p>{exp.title}</p><span>{exp.dateRange}</span></div><div class="experience-detail"><h4>{exp.intro}</h4><ul>{exp.bullets.map((bullet) => <li>{bullet}</li>)}</ul><div class="tags">{exp.skills.map((skill) => <span>{skill}</span>)}</div></div></article>)}
+</section>
