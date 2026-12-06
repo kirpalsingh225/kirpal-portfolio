@@ -1,0 +1,21 @@
+{
+  "name": "kirpal-portfolio",
+  "type": "module",
+  "version": "1.0.0",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro",
+    "check": "node scripts/check-build.mjs"
+  },
+  "dependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "astro": "7.4.14",
+    "tailwindcss": "4.3.5"
+  },
+  "private": true,
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}
