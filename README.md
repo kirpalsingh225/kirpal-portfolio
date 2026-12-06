@@ -44,13 +44,19 @@ On restricted environments, set `ASTRO_TELEMETRY_DISABLED=1` before running Astr
 
 ## Branch workflow
 
-Development lives on **`feature/kirpal`**. Keep `main` as the reviewed release branch. Open a pull request when ready; the workflow builds the site and verifies local links, resume delivery, case-study presence, and contact configuration. It does not automatically merge or publish changes.
+Development lives on **`feature/kirpal`**. Keep `main` as the reviewed release branch. Open a pull request when ready; the workflow builds the site and verifies local links, resume delivery, case-study presence, and contact configuration. It does not automatically merge changes. A separate Pages workflow publishes pushes to `feature/kirpal`; `main` remains the reviewed release branch.
 
 ## Hosting
 
 `npm run build` produces `dist/`, which can be served by a static host, including a Hostinger static website or a web server on a VPS. This portfolio does not require Folio's Python backend.
 
-The `.openai/hosting.json` file identifies the separate private Sites preview. That preview does not make this a public portfolio URL. Configure Astro's `site` URL in `astro.config.mjs` when choosing the final public domain, then rebuild so canonical and social image URLs are correct.
+Public deployment target: **https://kirpalsingh225.github.io/kirpal-portfolio/**.
+
+One-time setup: repository Settings → Pages → Build and deployment → Source → **GitHub Actions**. Under Settings → Environments → `github-pages`, allow `feature/kirpal` as a deployment branch if GitHub restricts this environment to the default branch. Pushes to `feature/kirpal` run `.github/workflows/deploy.yml`, build and validate the site, upload the static artifact, and deploy it through GitHub’s official Pages actions. No personal token or paid service is required.
+
+The workflow supplies `SITE_URL=https://kirpalsingh225.github.io` and `SITE_BASE=/kirpal-portfolio/`. Resume, favicon, generated assets, canonical URL, and social previews use this base. Local development and the separate private Sites preview retain their existing root URL when these variables are absent.
+
+The `.openai/hosting.json` file identifies the separate private Sites preview. It does not control GitHub Pages.
 
 Keep `.env`, credentials, personal exports, and `node_modules/` out of Git.
 
